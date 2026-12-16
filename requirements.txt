@@ -1,0 +1,10 @@
+# DexGarmentLab pins NumPy to this version for its Isaac Sim 4.5.0 setup.
+numpy==1.23.5
+torch
+tqdm
+scipy
+open3d
+plyfile
+termcolor
+imageio[ffmpeg]
+av
