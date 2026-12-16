@@ -1,4 +1,4 @@
-<h2 align="center"><a href="https://flatlab-web.github.io/">FlatLab: A Unified Methodology Framework and Simulation-Based Benchmark<br>for Robotic Manipulation of Flat Objects</a></h2>
+<h3 align="center"><a href="https://flatlab-web.github.io/">FlatLab: A Unified Methodology Framework<br>and Simulation-Based Benchmark for Robotic Manipulation of Flat Objects</a></h3>
 
 <p align="center"><strong>ICML 2026</strong></p>
 
@@ -15,8 +15,6 @@
 [![FlatLab overview](docs/img_cover.jpg)](https://proceedings.mlr.press/v306/zhu26q.html)
 
 **FlatLab overview.** The platform provides high-fidelity simulation for over 100 flat objects, configurable scenarios, automated multimodal data collection, standardized tasks, and unified evaluation.
-
-## Method Framework
 
 [![FlatLab method framework](docs/img_methodframework.jpg)](https://proceedings.mlr.press/v306/zhu26q.html)
 
@@ -93,14 +91,18 @@ We thank the [DexGarmentLab](https://github.com/wayrise/DexGarmentLab) team for 
 
 ```bibtex
 @inproceedings{zhu2026flatlab,
-title={FlatLab: A Unified Methodology Framework and Simulation-Based Benchmark for Robotic Manipulation of Flat Objects},
-author={Xingyu Zhu and Wenshuo Han and Zhouyu Wang and Yuran Wang and Ruihai Wu and Hao Dong and Fan Tang and Hechang Chen and Hyung Jin Chang and Yixing Gao},
-booktitle={Proceedings of the 43rd International Conference on Machine Learning},
-series={Proceedings of Machine Learning Research},
-volume={306},
-pages={167064--167086},
-publisher={PMLR},
-year={2026},
-url={https://proceedings.mlr.press/v306/zhu26q.html}
+  title = {FlatLab: A Unified Methodology Framework and Simulation-Based
+    Benchmark for Robotic Manipulation of Flat Objects},
+  author = {Xingyu Zhu and Wenshuo Han and Zhouyu Wang and Yuran Wang and Ruihai
+    Wu and Hao Dong and Fan Tang and Hechang Chen and Hyung Jin Chang and Yixing
+    Gao},
+  booktitle = {Proceedings of the 43rd International Conference on Machine
+    Learning},
+  series = {Proceedings of Machine Learning Research},
+  volume = {306},
+  pages = {167064--167086},
+  publisher = {PMLR},
+  year = {2026},
+  url = {https://proceedings.mlr.press/v306/zhu26q.html}
 }
 ```
