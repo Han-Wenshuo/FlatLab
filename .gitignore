@@ -1,0 +1,29 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.idea/
+.vscode/
+
+# Generated data and model artifacts
+data/
+outputs/
+checkpoints/
+*.pth
+*.pt
+*.ckpt
+
+# Downloaded USD assets
+assets/Flat_Object/Flat-Object-Assets/
+assets/Flat_Object/Flat-Object-Assets.zip
+Data/
+.local/
+assets/FlatLab-Simulation-Assets.zip
+assets/robots/**
+assets/scene/**
+assets/table/**
+!assets/robots/README.md
+!assets/scene/README.md
+!assets/table/README.md

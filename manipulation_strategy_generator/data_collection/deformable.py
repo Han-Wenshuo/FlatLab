@@ -16,13 +16,13 @@ import json
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 LABELS = json.loads(Path(__file__).with_name("train_labels.json").read_text())
-from Env_Config.paths import asset_path, flat_object_path
-from Env_Config.BaseEnv import BaseEnv
-from Env_Config.Camera.Recording_Camera import Recording_Camera
-from Env_Config.Room.Real_Ground import Real_Ground
-from Env_Config.Table.Table import Table
-from Env_Config.Flat_Object.cloth import ParticleSheet
-from Env_Config.Flat_Object.cloth import RigidSheet
+from env_config.paths import asset_path, flat_object_path
+from env_config.base_env import BaseEnv
+from env_config.camera.recording_camera import Recording_Camera
+from env_config.room.real_ground import Real_Ground
+from env_config.table.table import Table
+from env_config.flat_object.cloth import ParticleSheet
+from env_config.flat_object.cloth import RigidSheet
 
 import argparse
 
@@ -62,14 +62,14 @@ strategy = "Strategy_C"
 if SPLIT == "train":
     strategy = LABELS.get(f"{OBJECT_TYPE}{OBJECT_INDEX}_{MODE}", strategy)
 
-# RGB:   Data/FlatLab/Data_op_RGB/<split>/Strategy_C/
-# Depth: Data/FlatLab/Data_op_Depth/<split>/Strategy_C/
-# Env:   Data/FlatLab/Data_op_PointCloud_Env/<split>/Strategy_C/
-# Obj:   Data/FlatLab/Data_op_PointCloud_Obj/<split>/Strategy_C/
-RGB_DIR = os.path.join("Data", "FlatLab", "Data_op_RGB", SPLIT, strategy)
-DEPTH_DIR = os.path.join("Data", "FlatLab", "Data_op_Depth", SPLIT, strategy)
-PC_ENV_DIR = os.path.join("Data", "FlatLab", "Data_op_PointCloud_Env", SPLIT, strategy)
-PC_OBJ_DIR = os.path.join("Data", "FlatLab", "Data_op_PointCloud_Obj", SPLIT, strategy)
+# RGB:   data/FlatLab/Data_op_RGB/<split>/Strategy_C/
+# Depth: data/FlatLab/Data_op_Depth/<split>/Strategy_C/
+# Env:   data/FlatLab/Data_op_PointCloud_Env/<split>/Strategy_C/
+# Obj:   data/FlatLab/Data_op_PointCloud_Obj/<split>/Strategy_C/
+RGB_DIR = os.path.join("data", "FlatLab", "Data_op_RGB", SPLIT, strategy)
+DEPTH_DIR = os.path.join("data", "FlatLab", "Data_op_Depth", SPLIT, strategy)
+PC_ENV_DIR = os.path.join("data", "FlatLab", "Data_op_PointCloud_Env", SPLIT, strategy)
+PC_OBJ_DIR = os.path.join("data", "FlatLab", "Data_op_PointCloud_Obj", SPLIT, strategy)
 for d in (RGB_DIR, DEPTH_DIR, PC_ENV_DIR, PC_OBJ_DIR):
     os.makedirs(d, exist_ok=True)
 
@@ -236,7 +236,7 @@ def collect(env: DeformableVisionEnv):
             real_time_watch=False,
         )
 
-        from Env_Config.Room.Object_Tools import set_prim_visible_group
+        from env_config.room.object_tools import set_prim_visible_group
 
         set_prim_visible_group(["/World/Table"], visible=False)
         for _ in range(50):

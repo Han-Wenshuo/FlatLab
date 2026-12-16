@@ -5,7 +5,7 @@ It contains reusable Isaac Sim 4.5.0 wrappers for cameras, flat objects,
 deformable objects, Franka robots, rooms, tables, and shared geometry/contact
 utilities.
 
-All repository-owned assets are resolved through `Env_Config.paths`. By
+All repository-owned assets are resolved through `env_config.paths`. By
 default, paths are relative to `assets/`; an external asset directory can be
 selected with:
 

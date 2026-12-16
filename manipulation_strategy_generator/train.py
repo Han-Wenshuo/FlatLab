@@ -30,7 +30,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument(
         "--data-root",
         type=Path,
-        default=REPO_ROOT / "Data" / "FlatLab" / "Data_op_PointCloud_Obj",
+        default=REPO_ROOT / "data" / "FlatLab" / "Data_op_PointCloud_Obj",
     )
     parser.add_argument("--train-dir", default="train")
     parser.add_argument("--test-seen-dir", default="test_seen")

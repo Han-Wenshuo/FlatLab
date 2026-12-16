@@ -15,12 +15,12 @@ def main() -> int:
     parser.add_argument("--require-simulation-assets", action="store_true")
     args = parser.parse_args()
     sys.path.insert(0, str(ROOT))
-    from Env_Config.paths import asset_path, flat_object_path
+    from env_config.paths import asset_path, flat_object_path
 
     required_code = (
         ROOT / "manipulation_strategy_generator" / "train.py",
         ROOT / "robot_action_execution_module" / "train.py",
-        ROOT / "Env_Config" / "paths.py",
+        ROOT / "env_config" / "paths.py",
     )
     missing = [path for path in required_code if not path.is_file()]
     if args.require_simulation_assets:

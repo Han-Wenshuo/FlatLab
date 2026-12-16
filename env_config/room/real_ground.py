@@ -8,7 +8,7 @@ from isaacsim.core.utils.stage import add_reference_to_stage
 from isaacsim.core.api.materials.preview_surface import PreviewSurface
 from isaacsim.core.api.objects.ground_plane import GroundPlane
 from isaacsim.core.api.materials.physics_material import PhysicsMaterial
-from Env_Config.paths import asset_path
+from env_config.paths import asset_path
 
 
 class Real_Ground:

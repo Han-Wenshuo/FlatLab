@@ -13,7 +13,7 @@ class ScheduleTests(unittest.TestCase):
             load_scales_from_config,
         )
 
-        cfg = ROOT / "Env_Config/Flat_Object/rigid_scales.json"
+        cfg = ROOT / "env_config/flat_object/rigid_scales.json"
         labels = json.loads(
             (
                 ROOT

@@ -14,14 +14,14 @@ import json
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 LABELS = json.loads(Path(__file__).with_name("train_labels.json").read_text())
-from Env_Config.paths import asset_path, flat_object_path
-from Env_Config.BaseEnv import BaseEnv
-from Env_Config.Table.Table import Table
-from Env_Config.Room.Real_Ground import Real_Ground
-from Env_Config.Camera.Recording_Camera import Recording_Camera
-from Env_Config.Room.Object_Tools import set_prim_visible_group
+from env_config.paths import asset_path, flat_object_path
+from env_config.base_env import BaseEnv
+from env_config.table.table import Table
+from env_config.room.real_ground import Real_Ground
+from env_config.camera.recording_camera import Recording_Camera
+from env_config.room.object_tools import set_prim_visible_group
 
-from Env_Config.Flat_Object.Flat_Object import Rigid
+from env_config.flat_object.flat_object import Rigid
 
 OBJECT_CONFIGS = {
     # Train / Test_Seen
@@ -232,20 +232,20 @@ class RigidVisionEnv(BaseEnv):
             strategy = LABELS.get(key, strategy)
 
         rgb_root = os.path.join(
-            os.getcwd(), "Data/FlatLab", "Data_op_RGB", split_dir, strategy
+            os.getcwd(), "data/FlatLab", "Data_op_RGB", split_dir, strategy
         )
         os.makedirs(rgb_root, exist_ok=True)
 
         rgb_save_path = os.path.join(rgb_root, f"{filename_base}_Wood_RGB.png")
 
         depth_root = os.path.join(
-            os.getcwd(), "Data/FlatLab", "Data_op_Depth", split_dir, strategy
+            os.getcwd(), "data/FlatLab", "Data_op_Depth", split_dir, strategy
         )
         env_root = os.path.join(
-            os.getcwd(), "Data/FlatLab", "Data_op_PointCloud_Env", split_dir, strategy
+            os.getcwd(), "data/FlatLab", "Data_op_PointCloud_Env", split_dir, strategy
         )
         obj_root = os.path.join(
-            os.getcwd(), "Data/FlatLab", "Data_op_PointCloud_Obj", split_dir, strategy
+            os.getcwd(), "data/FlatLab", "Data_op_PointCloud_Obj", split_dir, strategy
         )
         os.makedirs(depth_root, exist_ok=True)
         os.makedirs(env_root, exist_ok=True)
@@ -299,7 +299,7 @@ def main():
     parser.add_argument(
         "--config",
         type=str,
-        default="Env_Config/Flat_Object/rigid_scales.json",
+        default="env_config/flat_object/rigid_scales.json",
         help="Scale config",
     )
     parser.add_argument("--positions", type=int, default=5, help="Poses per scale")

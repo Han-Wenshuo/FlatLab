@@ -1,6 +1,9 @@
 # FlatLab
 
-[arXiv 论文](https://arxiv.org/abs/2608.14049) · [项目主页](https://flatlab-web.github.io/) · [Hugging Face 资产](https://huggingface.co/datasets/Hwsss/FlatLab-Asset)
+[![Paper](https://img.shields.io/badge/Paper-arXiv-green)](https://arxiv.org/abs/2608.14049)
+[![Project Page](https://img.shields.io/badge/Page-FlatLab-red)](https://flatlab-web.github.io/)
+[![GitHub Code](https://img.shields.io/badge/Code-GitHub-blue)](https://github.com/Han-Wenshuo/FlatLab)
+[![Hugging Face Assets](https://img.shields.io/badge/Assets-Hugging%20Face-yellow)](https://huggingface.co/datasets/Hwsss/FlatLab-Asset)
 
 [English](README.md)
 
@@ -11,13 +14,19 @@ FlatLab 平面物体机器人操作的数据采集和训练代码。仓库不包
 
 ## 快速开始
 
-无界面采集使用 Linux 和 Isaac Sim 4.5.0。请先下载[平面物体资产](assets/README.md)。机器人、场景和桌面随包提供。使用已有数据训练可单独使用 Python 3.10 和 PyTorch。
+### Isaac Sim 下载
+
+FlatLab 的无界面采集使用 Linux 和 [Isaac Sim 4.5.0](https://docs.isaacsim.omniverse.nvidia.com/latest/installation/download.html)。下面以 `~/isaacsim_4.5.0` 为安装目录。若安装在其他位置，修改 `ISAACSIM_ROOT` 即可。
+
+先按[资产说明](assets/README.md)下载仿真和物体资产，再从仓库根目录执行：
 
 ```bash
-export ISAACSIM_ROOT=/path/to/isaacsim
+export ISAACSIM_ROOT="$HOME/isaacsim_4.5.0"
 "$ISAACSIM_ROOT/python.sh" -m pip install -r requirements.txt
 python scripts/check_setup.py --require-simulation-assets
 ```
+
+采集脚本使用 Isaac Sim 自带的 `python.sh`。仅训练时可以使用 Python 3.10 和 PyTorch。
 
 ## 自动数据采集
 
@@ -44,8 +53,8 @@ bash robot_action_execution_module/collect.sh C Fabric1 1 train
 训练前准备 train、test_seen、test_unseen 三个划分。分类模型默认每批 32 个样本。
 
 ```text
-Data/FlatLab/Data_op_PointCloud_Obj/<split>/Strategy_<A|B|C>/*.ply
-Data/Strategy<A|B|C>_V2/<split>/<object>/<record>/
+data/FlatLab/Data_op_PointCloud_Obj/<split>/Strategy_<A|B|C>/*.ply
+data/Strategy<A|B|C>_V2/<split>/<object>/<record>/
     initial_env.ply
     start_pos.txt
     end_pos.txt
@@ -54,7 +63,23 @@ Data/Strategy<A|B|C>_V2/<split>/<object>/<record>/
 ```bash
 python -m pip install -r requirements.txt
 python -m manipulation_strategy_generator.train --device cuda:0
-python -m robot_action_execution_module.train --data-root Data/StrategyA_V2 --device cuda:0
+python -m robot_action_execution_module.train --data-root data/StrategyA_V2 --device cuda:0
 ```
 
 模型权重保存到 `outputs/`。分类模型分别按两个测试集选取最佳权重。动作模型只监督位置，默认将预测结果写到数据记录目录。添加 `--skip-prediction-export` 可关闭导出。
+
+## 致谢
+
+感谢 [DexGarmentLab](https://github.com/wayrise/DexGarmentLab) 团队开放源码。FlatLab 的仿真环境组件和采集工具基于其实现。
+
+## 引用
+
+```bibtex
+@inproceedings{zhu2026flatlab,
+title={FlatLab: A Unified Methodology Framework and Simulation-Based Benchmark for Robotic Manipulation of Flat Objects},
+author={Xingyu Zhu and Wenshuo Han and Zhouyu Wang and Yuran Wang and Ruihai Wu and Hao Dong and Fan Tang and Hechang Chen and Hyung Jin Chang and Yixing Gao},
+booktitle={Forty-third International Conference on Machine Learning},
+year={2026},
+url={https://openreview.net/forum?id=1dWG9PJSVp}
+}
+```

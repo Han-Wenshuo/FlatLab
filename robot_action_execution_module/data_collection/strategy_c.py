@@ -19,24 +19,24 @@ from isaacsim.core.api.objects import FixedCuboid
 
 # load custom package
 sys.path.append(os.getcwd())
-from Env_Config.paths import asset_path, flat_object_path
-from Env_Config.BaseEnv import BaseEnv
-from Env_Config.Flat_Object.cloth import ParticleSheet
-from Env_Config.Robot.Bimanual_Franka import Bimanual_Franka
-from Env_Config.Camera.Recording_Camera import Recording_Camera
-from Env_Config.Room.Real_Ground import Real_Ground
-from Env_Config.Room.Object_Tools import set_prim_visible_group
-from Env_Config.Utils_Project.Code_Tools import get_unique_filename
-from Env_Config.Utils_Project.Parse import parse_args_record
-from Env_Config.Utils_Project.Collision_Group import CollisionGroup
-from Env_Config.Table.Table import Table
+from env_config.paths import asset_path, flat_object_path
+from env_config.base_env import BaseEnv
+from env_config.flat_object.cloth import ParticleSheet
+from env_config.robot.bimanual_franka import Bimanual_Franka
+from env_config.camera.recording_camera import Recording_Camera
+from env_config.room.real_ground import Real_Ground
+from env_config.room.object_tools import set_prim_visible_group
+from env_config.utils_project.code_tools import get_unique_filename
+from env_config.utils_project.parse import parse_args_record
+from env_config.utils_project.collision_group import CollisionGroup
+from env_config.table.table import Table
 
 
-from Env_Config.Utils_Project.Object_Contact_Config import get_contact_config
-from Env_Config.Utils_Project.Point_Cloud_Manip import furthest_point_sampling
+from env_config.utils_project.object_contact_config import get_contact_config
+from env_config.utils_project.point_cloud_manip import furthest_point_sampling
 
 
-from Env_Config.Utils_Project.Pos_Ori import calculate_target_from_world_contact
+from env_config.utils_project.pos_ori import calculate_target_from_world_contact
 
 
 def _to_serializable(value):
@@ -303,7 +303,7 @@ def get_point_cloud(env):
     judge_flat_object_pcd, _ = env.obj_only_camera.get_point_cloud_data_from_segment(
         save_or_not=False,
         save_path=get_unique_filename(
-            "Data/Carry/train_data/judge_flat_object_pcd", extension=".ply"
+            "data/Carry/train_data/judge_flat_object_pcd", extension=".ply"
         ),
         sampled_point_num=8192,
         real_time_watch=False,
@@ -325,7 +325,7 @@ def get_point_cloud(env):
     judge_flat_franka_pcd, _ = env.franka_only_camera.get_point_cloud_data_from_segment(
         save_or_not=False,
         save_path=get_unique_filename(
-            "Data/Carry/train_data/judge_flat_franka_pcd", extension=".ply"
+            "data/Carry/train_data/judge_flat_franka_pcd", extension=".ply"
         ),
         sampled_point_num=8192,
         real_time_watch=False,
@@ -402,10 +402,10 @@ def WearScarf(
     obj_pos_start, _ = env.object.garment.get_world_pose()
 
     task_name = "StrategyC_V2"
-    if not os.path.exists(f"Data/{task_name}/train_data/"):
-        os.makedirs(f"Data/{task_name}/train_data/")
-    if not os.path.exists(f"Data/{task_name}/pointcloud/"):
-        os.makedirs(f"Data/{task_name}/pointcloud/")
+    if not os.path.exists(f"data/{task_name}/train_data/"):
+        os.makedirs(f"data/{task_name}/train_data/")
+    if not os.path.exists(f"data/{task_name}/pointcloud/"):
+        os.makedirs(f"data/{task_name}/pointcloud/")
 
     if data_collection_flag:
         set_prim_visible_group(
@@ -436,7 +436,7 @@ def WearScarf(
         current_board_position=env.object.my_position,
         current_board_euler=env.object.my_orientation,
     )
-    from Env_Config.demonstration import Demonstration
+    from env_config.demonstration import Demonstration
 
     demo = Demonstration(env)
     c_target_position_right, _ = calculate_target_from_world_contact(
@@ -599,7 +599,7 @@ def WearScarf(
         )
         outcome_flag = "T" if success_flag else "F"
         base_dir = os.path.join(
-            os.environ.get("FLATLAB_TRIAL_ROOT", "Data"),
+            os.environ.get("FLATLAB_TRIAL_ROOT", "data"),
             task_name,
             (
                 os.environ.get("FLATLAB_SPLIT", "train")
@@ -638,9 +638,9 @@ def WearScarf(
         cprint(f"[Info] Mid samples saved to {record_dir}", "green")
 
         # npz_path = env.record_to_npz()
-        # os.makedirs(f"Data/{task_name}/npz", exist_ok=True)
+        # os.makedirs(f"data/{task_name}/npz", exist_ok=True)
         # pos_idx_final = pos_index if pos_index is not None else (getattr(env, "pos_index", None) or 1)
-        # target_npz = f"Data/{task_name}/npz/{name_slug}_pos{pos_idx_final}.npz"
+        # target_npz = f"data/{task_name}/npz/{name_slug}_pos{pos_idx_final}.npz"
         # os.replace(npz_path, target_npz)
 
     for i in range(20):

@@ -10,9 +10,9 @@ import omni.replicator.core as rep
 from isaacsim.sensors.camera import Camera
 from isaacsim.core.utils.rotations import euler_angles_to_quat
 
-from Env_Config.Utils_Project.Code_Tools import get_unique_filename
-from Env_Config.Utils_Project.Point_Cloud_Manip import furthest_point_sampling
-from Env_Config.paths import REPO_ROOT
+from env_config.utils_project.code_tools import get_unique_filename
+from env_config.utils_project.point_cloud_manip import furthest_point_sampling
+from env_config.paths import REPO_ROOT
 
 
 class Recording_Camera:

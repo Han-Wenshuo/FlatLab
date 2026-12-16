@@ -37,18 +37,18 @@ os.chdir(PROJECT_ROOT)
 if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
-from Env_Config.paths import asset_path, flat_object_path
-from Env_Config.BaseEnv import BaseEnv
-from Env_Config.Robot.Bimanual_Franka import Bimanual_Franka, RMPFlowPlanningError
-from Env_Config.Camera.Recording_Camera import Recording_Camera
-from Env_Config.Room.Real_Ground import Real_Ground
-from Env_Config.Room.Object_Tools import set_prim_visible_group
-from Env_Config.Table.Table import Table
-from Env_Config.Utils_Project.Object_Contact_Config import get_contact_config
-from Env_Config.Utils_Project.Point_Cloud_Manip import furthest_point_sampling
-from Env_Config.Utils_Project.Pos_Ori import calculate_target_from_world_contact
-from Env_Config.Utils_Project.Transforms import Rotation
-from Env_Config.Flat_Object.Flat_Object import Rigid_Flat_Object
+from env_config.paths import asset_path, flat_object_path
+from env_config.base_env import BaseEnv
+from env_config.robot.bimanual_franka import Bimanual_Franka, RMPFlowPlanningError
+from env_config.camera.recording_camera import Recording_Camera
+from env_config.room.real_ground import Real_Ground
+from env_config.room.object_tools import set_prim_visible_group
+from env_config.table.table import Table
+from env_config.utils_project.object_contact_config import get_contact_config
+from env_config.utils_project.point_cloud_manip import furthest_point_sampling
+from env_config.utils_project.pos_ori import calculate_target_from_world_contact
+from env_config.utils_project.transforms import Rotation
+from env_config.flat_object.flat_object import Rigid_Flat_Object
 
 
 def to_serializable(value: Any) -> Any:
@@ -245,7 +245,7 @@ def run_stage1_trial(
         ground_material_usd,
         record_video_flag,
     )
-    from Env_Config.demonstration import Demonstration
+    from env_config.demonstration import Demonstration
 
     demo = Demonstration(env)
 
@@ -635,7 +635,7 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     )
     parser.add_argument(
         "--output-dir",
-        default=os.environ.get("FLATLAB_TRIAL_ROOT", str(PROJECT_ROOT / "Data")),
+        default=os.environ.get("FLATLAB_TRIAL_ROOT", str(PROJECT_ROOT / "data")),
         help="Directory that contains task dataset directories.",
     )
     parser.add_argument(

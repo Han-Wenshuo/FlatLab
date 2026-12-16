@@ -16,9 +16,8 @@ from isaacsim.robot_motion.motion_generation.articulation_motion_policy import (
     ArticulationMotionPolicy,
 )
 
-from Env_Config.Utils_Project.Transforms import Rotation
-from Env_Config.Utils_Project.Code_Tools import dense_trajectory_points_generation
-from Env_Config.paths import asset_path
+from env_config.utils_project.transforms import Rotation
+from env_config.paths import asset_path
 
 
 class Franka(Robot):
@@ -198,37 +197,6 @@ class Franka(Robot):
                 return True
 
             self.Rmpflow_Step_Action(target_ee_position, target_ee_orientation)
-
-    def Dense_Rmpflow_Move(
-        self,
-        target_position,
-        target_orientation=np.array([180.0, 0.0, 180.0]),
-        dense_sample_scale=0.02,
-    ):
-        if target_orientation is not None:
-            target_orientation = euler_angles_to_quat(target_orientation, degrees=True)
-
-        pos, ori = self.get_cur_ee_pos()
-        gripper_pos = pos + Rotation(ori, np.array([0.0, 0.0, 0.1]))
-
-        dense_sample_num = int(
-            np.linalg.norm(gripper_pos - target_position) // dense_sample_scale
-        )
-
-        interp_pos = dense_trajectory_points_generation(
-            start_pos=gripper_pos,
-            end_pos=target_position,
-            num_points=dense_sample_num,
-        )
-
-        cprint("--Single Franka Dense_Rmpflow_Move Begin", "green")
-        for i in range(len(interp_pos)):
-            print(f"-------step {i}-------")
-            for j in range(5):
-                self.Rmpflow_Step_Action(interp_pos[i], target_orientation)
-                self.world.step()
-        cprint("--Single Franka Dense_Rmpflow_Move End", "green")
-        return
 
     def move_block_follow_gripper(
         self, attach_block, target_position, target_orientation=None
