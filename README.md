@@ -1,4 +1,6 @@
-# FlatLab
+<h1 align="center">FlatLab: A Unified Methodology Framework and Simulation-Based Benchmark for Robotic Manipulation of Flat Objects</h1>
+
+<p align="center"><strong>ICML 2026</strong></p>
 
 [![ICML Paper](https://img.shields.io/badge/Paper-ICML%202026-green)](https://proceedings.mlr.press/v306/zhu26q.html)
 [![Preprint](https://img.shields.io/badge/Preprint-arXiv-b31b1b)](https://arxiv.org/abs/2608.14049)
@@ -8,7 +10,9 @@
 
 [简体中文](README.zh-CN.md)
 
-[![FlatLab overview (Figure 1)](docs/flatlab-overview.png)](https://proceedings.mlr.press/v306/zhu26q.html)
+[![FlatLab overview](docs/img_cover.jpg)](https://proceedings.mlr.press/v306/zhu26q.html)
+
+**Figure 1. FlatLab overview.** The platform provides high-fidelity simulation for over 100 flat objects, configurable scenarios, automated multimodal data collection, standardized tasks, and unified evaluation.
 
 Collection and training code for *FlatLab: A Unified Methodology Framework and Simulation-Based Benchmark for Robotic Manipulation of Flat Objects*.
 
@@ -16,6 +20,12 @@ Collection and training code for *FlatLab: A Unified Methodology Framework and S
 - **Robot Action Execution Module** learns key positions from scene point clouds, with one PointNet++ model per strategy.
 
 Training data and model weights are excluded.
+
+## Method Framework
+
+[![FlatLab method framework](docs/img_methodframework.jpg)](https://proceedings.mlr.press/v306/zhu26q.html)
+
+**Figure 3. Unified manipulation framework.** The strategy generator uses multi-view contrastive learning to predict a strategy from the object cloud. The action execution module uses that strategy and the scene cloud to predict key poses and sequence reusable motion primitives.
 
 ## Get Started
 
