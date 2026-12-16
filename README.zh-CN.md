@@ -1,31 +1,33 @@
-<h1 align="center">FlatLab: A Unified Methodology Framework and Simulation-Based Benchmark for Robotic Manipulation of Flat Objects</h1>
+<h2 align="center"><a href="https://flatlab-web.github.io/">FlatLab: A Unified Methodology Framework and Simulation-Based Benchmark<br>for Robotic Manipulation of Flat Objects</a></h2>
 
 <p align="center"><strong>ICML 2026</strong></p>
 
-[![ICML Paper](https://img.shields.io/badge/Paper-ICML%202026-green)](https://proceedings.mlr.press/v306/zhu26q.html)
-[![Preprint](https://img.shields.io/badge/Preprint-arXiv-b31b1b)](https://arxiv.org/abs/2608.14049)
-[![Project Page](https://img.shields.io/badge/Page-FlatLab-red)](https://flatlab-web.github.io/)
-[![GitHub Code](https://img.shields.io/badge/Code-GitHub-blue)](https://github.com/Han-Wenshuo/FlatLab)
-[![Hugging Face Assets](https://img.shields.io/badge/Assets-Hugging%20Face-yellow)](https://huggingface.co/datasets/Hwsss/FlatLab-Asset)
+<p align="center">
+  <a href="https://proceedings.mlr.press/v306/zhu26q.html"><img src="https://img.shields.io/badge/Paper-ICML%202026-green" alt="ICML Paper"></a>
+  <a href="https://arxiv.org/abs/2608.14049"><img src="https://img.shields.io/badge/Preprint-arXiv-b31b1b" alt="Preprint"></a>
+  <a href="https://flatlab-web.github.io/"><img src="https://img.shields.io/badge/Page-FlatLab-red" alt="Project Page"></a>
+  <a href="https://github.com/Han-Wenshuo/FlatLab"><img src="https://img.shields.io/badge/Code-GitHub-blue" alt="GitHub Code"></a>
+  <a href="https://huggingface.co/datasets/Hwsss/FlatLab-Asset"><img src="https://img.shields.io/badge/Assets-Hugging%20Face-yellow" alt="Hugging Face Assets"></a>
+</p>
 
 [English](README.md)
 
 [![FlatLab overview](docs/img_cover.jpg)](https://proceedings.mlr.press/v306/zhu26q.html)
 
-**图 1　FlatLab 总览。** 平台提供超过 100 种平面物体的高保真物理仿真和可配置操作场景，支持自动多模态数据采集、标准化任务和统一评测。
-
-FlatLab 平面物体机器人操作的数据采集和训练代码。仓库不包含训练数据或模型权重。
-
-- 策略生成模块根据物体点云预测 A、B 或 C。
-- 动作执行模块根据场景点云预测关键位置，每种策略使用独立的 PointNet++ 模型。
+**FlatLab 总览。** 平台提供超过 100 种平面物体的高保真物理仿真和可配置操作场景，支持自动多模态数据采集、标准化任务和统一评测。
 
 ## 方法框架
 
 [![FlatLab method framework](docs/img_methodframework.jpg)](https://proceedings.mlr.press/v306/zhu26q.html)
 
-**图 3　统一平面物体操作框架。** 策略生成器利用多视角一致性对比学习，从物体点云预测策略。动作执行模块根据该策略和场景点云预测关键位姿，并组合可复用的动作原语。
+**统一平面物体操作框架。** 策略生成器利用多视角一致性对比学习，从物体点云预测策略。动作执行模块根据该策略和场景点云预测关键位姿，并组合可复用的动作原语。
 
 ## 快速开始
+
+FlatLab 平面物体机器人操作的数据采集和训练代码。仓库不包含训练数据或模型权重。
+
+- 策略生成模块根据物体点云预测 A、B 或 C。
+- 动作执行模块根据场景点云预测关键位置，每种策略使用独立的 PointNet++ 模型。
 
 ### Isaac Sim 下载
 

@@ -1,33 +1,35 @@
-<h1 align="center">FlatLab: A Unified Methodology Framework and Simulation-Based Benchmark for Robotic Manipulation of Flat Objects</h1>
+<h2 align="center"><a href="https://flatlab-web.github.io/">FlatLab: A Unified Methodology Framework and Simulation-Based Benchmark<br>for Robotic Manipulation of Flat Objects</a></h2>
 
 <p align="center"><strong>ICML 2026</strong></p>
 
-[![ICML Paper](https://img.shields.io/badge/Paper-ICML%202026-green)](https://proceedings.mlr.press/v306/zhu26q.html)
-[![Preprint](https://img.shields.io/badge/Preprint-arXiv-b31b1b)](https://arxiv.org/abs/2608.14049)
-[![Project Page](https://img.shields.io/badge/Page-FlatLab-red)](https://flatlab-web.github.io/)
-[![GitHub Code](https://img.shields.io/badge/Code-GitHub-blue)](https://github.com/Han-Wenshuo/FlatLab)
-[![Hugging Face Assets](https://img.shields.io/badge/Assets-Hugging%20Face-yellow)](https://huggingface.co/datasets/Hwsss/FlatLab-Asset)
+<p align="center">
+  <a href="https://proceedings.mlr.press/v306/zhu26q.html"><img src="https://img.shields.io/badge/Paper-ICML%202026-green" alt="ICML Paper"></a>
+  <a href="https://arxiv.org/abs/2608.14049"><img src="https://img.shields.io/badge/Preprint-arXiv-b31b1b" alt="Preprint"></a>
+  <a href="https://flatlab-web.github.io/"><img src="https://img.shields.io/badge/Page-FlatLab-red" alt="Project Page"></a>
+  <a href="https://github.com/Han-Wenshuo/FlatLab"><img src="https://img.shields.io/badge/Code-GitHub-blue" alt="GitHub Code"></a>
+  <a href="https://huggingface.co/datasets/Hwsss/FlatLab-Asset"><img src="https://img.shields.io/badge/Assets-Hugging%20Face-yellow" alt="Hugging Face Assets"></a>
+</p>
 
 [简体中文](README.zh-CN.md)
 
 [![FlatLab overview](docs/img_cover.jpg)](https://proceedings.mlr.press/v306/zhu26q.html)
 
-**Figure 1. FlatLab overview.** The platform provides high-fidelity simulation for over 100 flat objects, configurable scenarios, automated multimodal data collection, standardized tasks, and unified evaluation.
-
-Collection and training code for *FlatLab: A Unified Methodology Framework and Simulation-Based Benchmark for Robotic Manipulation of Flat Objects*.
-
-- **Manipulation Strategy Generator** predicts A, B or C from an object point cloud.
-- **Robot Action Execution Module** learns key positions from scene point clouds, with one PointNet++ model per strategy.
-
-Training data and model weights are excluded.
+**FlatLab overview.** The platform provides high-fidelity simulation for over 100 flat objects, configurable scenarios, automated multimodal data collection, standardized tasks, and unified evaluation.
 
 ## Method Framework
 
 [![FlatLab method framework](docs/img_methodframework.jpg)](https://proceedings.mlr.press/v306/zhu26q.html)
 
-**Figure 3. Unified manipulation framework.** The strategy generator uses multi-view contrastive learning to predict a strategy from the object cloud. The action execution module uses that strategy and the scene cloud to predict key poses and sequence reusable motion primitives.
+**Unified manipulation framework.** The strategy generator uses multi-view contrastive learning to predict a strategy from the object cloud. The action execution module uses that strategy and the scene cloud to predict key poses and sequence reusable motion primitives.
 
 ## Get Started
+
+This repository provides data collection and training code for both modules.
+
+- **Manipulation Strategy Generator** predicts A, B or C from an object point cloud.
+- **Robot Action Execution Module** learns key positions from scene point clouds, with one PointNet++ model per strategy.
+
+Training data and model weights are excluded.
 
 ### Isaac Sim Download
 
