@@ -1,11 +1,14 @@
 # FlatLab
 
-[![Paper](https://img.shields.io/badge/Paper-arXiv-green)](https://arxiv.org/abs/2608.14049)
+[![ICML Paper](https://img.shields.io/badge/Paper-ICML%202026-green)](https://proceedings.mlr.press/v306/zhu26q.html)
+[![Preprint](https://img.shields.io/badge/Preprint-arXiv-b31b1b)](https://arxiv.org/abs/2608.14049)
 [![Project Page](https://img.shields.io/badge/Page-FlatLab-red)](https://flatlab-web.github.io/)
 [![GitHub Code](https://img.shields.io/badge/Code-GitHub-blue)](https://github.com/Han-Wenshuo/FlatLab)
 [![Hugging Face Assets](https://img.shields.io/badge/Assets-Hugging%20Face-yellow)](https://huggingface.co/datasets/Hwsss/FlatLab-Asset)
 
 [English](README.md)
+
+[![FlatLab 总览（论文图 1）](docs/flatlab-overview.png)](https://proceedings.mlr.press/v306/zhu26q.html)
 
 FlatLab 平面物体机器人操作的数据采集和训练代码。仓库不包含训练数据或模型权重。
 
@@ -78,8 +81,12 @@ python -m robot_action_execution_module.train --data-root data/StrategyA_V2 --de
 @inproceedings{zhu2026flatlab,
 title={FlatLab: A Unified Methodology Framework and Simulation-Based Benchmark for Robotic Manipulation of Flat Objects},
 author={Xingyu Zhu and Wenshuo Han and Zhouyu Wang and Yuran Wang and Ruihai Wu and Hao Dong and Fan Tang and Hechang Chen and Hyung Jin Chang and Yixing Gao},
-booktitle={Forty-third International Conference on Machine Learning},
+booktitle={Proceedings of the 43rd International Conference on Machine Learning},
+series={Proceedings of Machine Learning Research},
+volume={306},
+pages={167064--167086},
+publisher={PMLR},
 year={2026},
-url={https://openreview.net/forum?id=1dWG9PJSVp}
+url={https://proceedings.mlr.press/v306/zhu26q.html}
 }
 ```
