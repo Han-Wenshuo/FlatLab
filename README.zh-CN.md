@@ -1,4 +1,4 @@
-<h3 align="center"><a href="https://flatlab-web.github.io/">FlatLab: A Unified Methodology Framework<br>and Simulation-Based Benchmark for Robotic Manipulation of Flat Objects</a></h3>
+<h2 align="center">FlatLab: A Unified Methodology Framework and<br>Simulation-Based Benchmark for Robotic Manipulation of Flat Objects</h2>
 
 <p align="center"><strong>ICML 2026</strong></p>
 
@@ -89,13 +89,9 @@ python -m robot_action_execution_module.train --data-root data/StrategyA_V2 --de
 
 ```bibtex
 @inproceedings{zhu2026flatlab,
-  title = {FlatLab: A Unified Methodology Framework and Simulation-Based
-    Benchmark for Robotic Manipulation of Flat Objects},
-  author = {Xingyu Zhu and Wenshuo Han and Zhouyu Wang and Yuran Wang and Ruihai
-    Wu and Hao Dong and Fan Tang and Hechang Chen and Hyung Jin Chang and Yixing
-    Gao},
-  booktitle = {Proceedings of the 43rd International Conference on Machine
-    Learning},
+  title = {FlatLab: A Unified Methodology Framework and Simulation-Based Benchmark for Robotic Manipulation of Flat Objects},
+  author = {Xingyu Zhu and Wenshuo Han and Zhouyu Wang and Yuran Wang and Ruihai Wu and Hao Dong and Fan Tang and Hechang Chen and Hyung Jin Chang and Yixing Gao},
+  booktitle = {Proceedings of the 43rd International Conference on Machine Learning},
   series = {Proceedings of Machine Learning Research},
   volume = {306},
   pages = {167064--167086},
